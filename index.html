@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Side Income Goal Calculator: Sales, Traffic &amp; Hours Needed | Miracle Tools</title>
+<meta name="description" content="Turn a monthly side-income target into real numbers: sales per month and per day, visitors needed at your conversion rate, net per sale after fees, and income per hour. Free, in-browser, no signup.">
+<link rel="canonical" href="https://miracletools.studio/free/side-income-goal-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Side Income Goal Calculator","url":"https://miracletools.studio/free/side-income-goal-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many sales do I need to make $500 a month from a digital product?","acceptedAnswer":{"@type":"Answer","text":"Divide 500 by your net per sale. Net per sale is price minus platform fees, payment fees and expected refunds. A $27 product netting about $24 needs roughly 21 sales a month, under one a day. This calculator does the exact math with your numbers."}},{"@type":"Question","name":"How much traffic do I need for a side income goal?","acceptedAnswer":{"@type":"Answer","text":"Divide sales needed by your visitor-to-buyer conversion rate. At a 2 percent conversion rate, 21 sales need about 1,050 product-page visitors a month. If you do not know your conversion rate yet, plan with 1 percent and treat anything above it as upside."}},{"@type":"Question","name":"Should I split a side income goal across channels?","acceptedAnswer":{"@type":"Answer","text":"Splitting helps only after one channel produces real sales. Before that, splitting spreads the same zero across more places. Prove one channel with real orders first, then add a second channel with its own traffic and conversion numbers."}}]}</script>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#faf7f0;color:#1a1a1a;margin:0;padding:24px}main{max-width:760px;margin:auto}h1{font-size:28px;line-height:1.3}.sub{color:#555}label{display:block;background:#fff;border:1px solid #e5ded0;border-radius:12px;padding:14px 16px;margin:10px 0}input[type=number]{width:140px;padding:8px;border:1px solid #ccc;border-radius:8px;display:block;margin-top:6px}button{background:#1a1a1a;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;cursor:pointer}#out{background:#fff;border:1px solid #e5ded0;border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;line-height:1.7}.note{font-size:13px;color:#777}a{color:#8a5a00}.row{display:flex;gap:16px;flex-wrap:wrap}.row label{flex:1;min-width:200px}</style></head>
+<body><main>
+<h1>Side income goal math: what does $500 a month actually require?</h1>
+<p class="sub">Income posts quote a monthly number and skip the denominators. Enter your target, price, fees, conversion rate and hours, and see sales per day, visitors needed and what your time earns before you build anything.</p>
+<div class="row">
+<label>Monthly income target (USD)<input type="number" id="target" value="500" min="0" step="1"></label>
+<label>Product or service price (USD)<input type="number" id="price" value="27" min="0" step="0.01"></label>
+</div>
+<div class="row">
+<label>Fees + refunds (%)<input type="number" id="fees" value="10" min="0" max="100" step="0.1"></label>
+<label>Visitor-to-buyer conversion (%)<input type="number" id="conv" value="2" min="0" step="0.1"></label>
+</div>
+<div class="row">
+<label>Visitors you can get per month<input type="number" id="visitors" value="1000" min="0" step="1"></label>
+<label>Hours you can spend per month<input type="number" id="hours" value="20" min="0" step="0.5"></label>
+</div>
+<button id="go">Calculate</button>
+<div id="out">Your numbers will appear here.</div>
+<p class="note">Honest-use rules: sell only material you created or have the rights to sell, follow each platform's rules, and never promise buyers income you have not verified yourself. Conversion and fee inputs are your estimates, not guarantees. If visitors needed is far above visitors you can get, the fix is distribution or price, not more products.</p>
+<p>Building the product first? Run the <a href="/free/digital-product-launch-checklist/">Digital Product Launch Checklist</a>. Promoting someone else's product instead? Use the <a href="/free/referral-commission-calculator/">Referral Commission Break-Even Calculator</a>, or see real 40% terms on the <a href="/affiliates/">Miracle Tools affiliate page</a>. Checking an income claim you saw online? Score it with the <a href="/free/ai-income-post-checker/">AI Income Post Evidence Checker</a>.</p>
+<p class="note">Free tool by <a href="/">Miracle Tools</a>. Runs entirely in your browser; nothing you type is sent anywhere.</p>
+</main>
+<script>
+function calc(target,price,fees,conv,visitors,hours){
+  var net=price*(1-fees/100);
+  var salesNeeded=net>0?Math.ceil(target/net):Infinity;
+  var visitorsNeeded=(conv>0&&isFinite(salesNeeded))?Math.ceil(salesNeeded/(conv/100)):Infinity;
+  var expectedSales=visitors*(conv/100);
+  var expectedIncome=expectedSales*net;
+  var perHour=hours>0?expectedIncome/hours:0;
+  var targetPerHour=hours>0?target/hours:0;
+  return {net:net,salesNeeded:salesNeeded,perDay:salesNeeded/30,visitorsNeeded:visitorsNeeded,expectedSales:expectedSales,expectedIncome:expectedIncome,perHour:perHour,targetPerHour:targetPerHour};
+}
+function money(n){return "$"+n.toFixed(2);}
+document.getElementById("go").addEventListener("click",function(){
+  var v=function(id){return parseFloat(document.getElementById(id).value)||0;};
+  var r=calc(v("target"),v("price"),v("fees"),v("conv"),v("visitors"),v("hours"));
+  var lines=[];
+  lines.push("Net per sale (after fees and refunds): "+money(r.net));
+  lines.push("Sales needed per month: "+(isFinite(r.salesNeeded)?r.salesNeeded+" ("+r.perDay.toFixed(2)+" per day)":"not reachable at these inputs"));
+  lines.push("Visitors needed at your conversion rate: "+(isFinite(r.visitorsNeeded)?r.visitorsNeeded.toLocaleString():"not reachable at these inputs"));
+  lines.push("Expected sales from your current visitors: "+r.expectedSales.toFixed(1));
+  lines.push("Expected monthly income at that traffic: "+money(r.expectedIncome));
+  lines.push("That is "+money(r.perHour)+" per hour of your time; hitting the full target in your hours would be "+money(r.targetPerHour)+" per hour.");
+  lines.push(r.expectedIncome>=v("target")?"Verdict: your traffic already covers the target on paper. Prove it with real orders before scaling.":"Verdict: traffic, price or conversion must rise before this target is realistic. One proven channel beats five unproven ones.");
+  document.getElementById("out").textContent=lines.join("\n");
+});
+</script></body></html>
